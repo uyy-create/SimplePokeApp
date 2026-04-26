@@ -1,17 +1,16 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { ScrollView } from 'react-native-gesture-handler';
 import TarjetaPokemon from '../components/TarjetaPokemon';
 import { POKEMONS } from '../constants/pokemons';
 
 export default function HomeScreen() {
     return (
         <View style={styles.container}>
-            <ScrollView>
+            <ScrollView style={styles.scroll} contentContainerStyle={{ alignItems: 'center', paddingVertical: 20 }}>
                 {
                     Object.values(POKEMONS).map((pokemon) => (
-                        <TarjetaPokemon key={pokemon.name} pokemon={pokemon} />
+                        <TarjetaPokemon key={pokemon.name} pokemon={pokemon}  />
                     ))
                 }
             </ScrollView>
@@ -26,4 +25,11 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    scroll: {
+        width: '100%',
+    },
+    separacion : {
+        paddingVertical: 20,
+    }
+
 });

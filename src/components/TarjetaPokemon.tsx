@@ -1,11 +1,16 @@
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, TouchableOpacity } from "react-native";
 
 export default function TarjetaPokemon({ pokemon }: { pokemon: any }) {
     return (
-            <View style={styles.container}>
+            <TouchableOpacity style={styles.container} activeOpacity={0.8}>
+
                 <Text>{pokemon.name}</Text>
-            </View>
-        
+                <Text>{pokemon.type}</Text>
+                <Text>{pokemon.description}</Text>
+                <Text>{pokemon.habitat}</Text>
+                
+            </TouchableOpacity>
+    
     );
 }
 
@@ -13,11 +18,17 @@ export default function TarjetaPokemon({ pokemon }: { pokemon: any }) {
 const styles = StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: '#5459bd',
+        backgroundColor: '#6a2f85',
         alignItems: 'center',
         justifyContent: 'center',
-        width: '75%',
-        padding: 30,
-        borderRadius: 10,
+        width: '80%',
+        marginBottom: 20,
+        borderRadius: 25,
+    },
+    flexDirectionRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        width: '100%',
+        paddingHorizontal: 20,
     },
 });

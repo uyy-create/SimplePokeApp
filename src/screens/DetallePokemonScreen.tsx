@@ -9,6 +9,7 @@ export default function DetallePokemonScreen({ route }: DetallesPokemonScreenPro
     return (
         <View style={styles.container}>
             <Text>Detalle Pokemon Screen: {idPokemon}</Text>
+            
         </View>
     );
 }
