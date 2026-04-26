@@ -20,7 +20,7 @@ export default function App() {
           headerTitleStyle: { fontWeight: 'bold' }
         }}>
 
-        <Stack.Screen name={HOME_SCREEN} component={HomeScreen} options={{title: 'Home'}} />
+        <Stack.Screen name={HOME_SCREEN} component={HomeScreen} options={{title: 'PokeApp'}} />
         <Stack.Screen name={DETALLE_SCREEN} component={DetallePokemonScreen} options={{title: 'Detalle Pokemon'}} />
       </Stack.Navigator>
     </NavigationContainer>
