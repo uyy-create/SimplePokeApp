@@ -1,6 +1,8 @@
+import { Tipo } from "../utils/tipos";
+
 export type pokemon = {
     name: string;
-    type: string[];
+    type: Tipo[];
     description: string;
     habitat: string;
     stats: {

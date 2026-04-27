@@ -1,9 +1,10 @@
 import { pokemon } from "../types/poke";
+import { Tipo } from "../utils/tipos";
 
 export const POKEMONS: { [key: string]: pokemon } = {
     Bulbasaur: {
         name: 'Bulbasaur',
-        type: ['Planta', 'Veneno'],
+        type: [Tipo.Planta, Tipo.Veneno],
         description: 'Pokémon inicial con una semilla en su espalda que crece con él',
         habitat: 'Bosques de Kanto y rutas iniciales',
         stats: {
@@ -20,7 +21,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Charmander: {
         name: 'Charmander',
-        type: ['Fuego'],
+        type: [Tipo.Fuego],
         description: 'Pequeño lagarto con una llama en la cola que indica su estado de salud',
         habitat: 'Zonas rocosas y rutas de Kanto',
         stats: {
@@ -37,7 +38,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Squirtle: {
         name: 'Squirtle',
-        type: ['Agua'],
+        type: [Tipo.Agua],
         description: 'Pequeña tortuga con caparazón resistente y habilidades acuáticas',
         habitat: 'Lagos y ríos de Kanto',
         stats: {
@@ -54,7 +55,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Pikachu: {
         name: 'Pikachu',
-        type: ['Eléctrico'],
+        type: [Tipo.Electrico],
         description: 'Pokémon ratón que almacena electricidad en sus mejillas',
         habitat: 'Bosques y zonas verdes',
         stats: {
@@ -71,7 +72,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Jigglypuff: {
         name: 'Jigglypuff',
-        type: ['Normal', 'Hada'],
+        type: [Tipo.Normal, Tipo.Hada],
         description: 'Pokémon que duerme a sus enemigos con su canto',
         habitat: 'Praderas y zonas urbanas',
         stats: {
@@ -88,7 +89,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Meowth: {
         name: 'Meowth',
-        type: ['Normal'],
+        type: [Tipo.Normal],
         description: 'Pokémon gato conocido por su amor al dinero',
         habitat: 'Ciudades y zonas urbanas',
         stats: {
@@ -105,7 +106,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Psyduck: {
         name: 'Psyduck',
-        type: ['Agua'],
+        type: [Tipo.Agua],
         description: 'Pokémon pato que sufre dolores de cabeza psíquicos',
         habitat: 'Ríos y lagos',
         stats: {
@@ -122,7 +123,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Machop: {
         name: 'Machop',
-        type: ['Lucha'],
+        type: [Tipo.Lucha],
         description: 'Pokémon musculoso especializado en artes marciales',
         habitat: 'Montañas y cuevas',
         stats: {
@@ -139,7 +140,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Geodude: {
         name: 'Geodude',
-        type: ['Roca', 'Tierra'],
+        type: [Tipo.Roca, Tipo.Tierra],
         description: 'Pokémon roca que se camufla en montañas y cuevas',
         habitat: 'Montañas y zonas rocosas',
         stats: {
@@ -156,7 +157,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Gastly: {
         name: 'Gastly',
-        type: ['Fantasma', 'Veneno'],
+        type: [Tipo.Fantasma, Tipo.Veneno],
         description: 'Entidad gaseosa con poderes fantasmales',
         habitat: 'Torres abandonadas y lugares oscuros',
         stats: {
@@ -173,7 +174,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Eevee: {
         name: 'Eevee',
-        type: ['Normal'],
+        type: [Tipo.Normal],
         description: 'Pokémon con múltiples posibles evoluciones',
         habitat: 'Zonas urbanas y residenciales',
         stats: {
@@ -190,7 +191,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Snorlax: {
         name: 'Snorlax',
-        type: ['Normal'],
+        type: [Tipo.Normal],
         description: 'Pokémon gigante que pasa la mayor parte del tiempo durmiendo',
         habitat: 'Caminos y cuevas',
         stats: {
@@ -207,7 +208,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Gengar: {
         name: 'Gengar',
-        type: ['Fantasma', 'Veneno'],
+        type: [Tipo.Fantasma, Tipo.Veneno],
         description: 'Pokémon sombra que se esconde en la oscuridad',
         habitat: 'Casas abandonadas y noches oscuras',
         stats: {
@@ -224,7 +225,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Dragonite: {
         name: 'Dragonite',
-        type: ['Dragón', 'Volador'],
+        type: [Tipo.Dragon, Tipo.Volador],
         description: 'Pokémon dragón amable y extremadamente poderoso',
         habitat: 'Océanos y costas',
         stats: {
@@ -241,7 +242,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
 
     Mewtwo: {
         name: 'Mewtwo',
-        type: ['Psíquico'],
+        type: [Tipo.Psiquico],
         description: 'Pokémon legendario creado mediante ingeniería genética',
         habitat: 'Laboratorios secretos',
         stats: {
@@ -255,7 +256,4 @@ export const POKEMONS: { [key: string]: pokemon } = {
         weight: 122.0,
         height: 2.0
     }
-
-
-
 };

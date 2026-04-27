@@ -4,6 +4,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { DETALLE_SCREEN } from '../constants/navigation';
 import { HomeStackParamList } from '../types/navigation';
 import { pokemon } from '../types/poke';
+import BadgeTipo from './BadgeTipo';
 
 type TarjetaPokemonNavigationProp = NativeStackNavigationProp<HomeStackParamList>;
 
@@ -22,7 +23,7 @@ export default function TarjetaPokemon({ pokemon }: { pokemon: pokemon }) {
                         {pokemon.height} m | {pokemon.weight} kg</Text>
                 </View>
 
-                <Text style={styles.tipos}>{pokemon.type.join(' / ')}</Text>
+                <BadgeTipo pokemon={pokemon} />
                 <Text style={styles.description}>{pokemon.description}</Text>
                 <Text style={styles.habitat}>Habitat: {pokemon.habitat}</Text>
                 
