@@ -15,4 +15,5 @@ export type pokemon = {
     };
     weight: number;
     height: number;
+    image: string;
 };

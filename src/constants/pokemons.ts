@@ -16,7 +16,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 45
         },
         weight: 6.9,
-        height: 0.7
+        height: 0.7,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png'
     },
 
     Charmander: {
@@ -33,7 +34,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 65
         },
         weight: 8.5,
-        height: 0.6
+        height: 0.6,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png'
     },
 
     Squirtle: {
@@ -50,7 +52,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 43
         },
         weight: 9.0,
-        height: 0.5
+        height: 0.5,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png'
     },
 
     Pikachu: {
@@ -67,7 +70,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 90
         },
         weight: 6.0,
-        height: 0.4
+        height: 0.4,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png'
     },
 
     Jigglypuff: {
@@ -84,7 +88,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 20
         },
         weight: 5.5,
-        height: 0.5
+        height: 0.5,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png'
     },
 
     Meowth: {
@@ -101,7 +106,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 90
         },
         weight: 4.2,
-        height: 0.4
+        height: 0.4,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/52.png'
     },
 
     Psyduck: {
@@ -118,7 +124,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 55
         },
         weight: 19.6,
-        height: 0.8
+        height: 0.8,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/54.png'
     },
 
     Machop: {
@@ -135,7 +142,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 35
         },
         weight: 19.5,
-        height: 0.8
+        height: 0.8,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/66.png'
     },
 
     Geodude: {
@@ -152,7 +160,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 20
         },
         weight: 20.0,
-        height: 0.4
+        height: 0.4,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/74.png'
     },
 
     Gastly: {
@@ -169,7 +178,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 80
         },
         weight: 0.1,
-        height: 1.3
+        height: 1.3,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/92.png'
     },
 
     Eevee: {
@@ -186,7 +196,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 55
         },
         weight: 6.5,
-        height: 0.3
+        height: 0.3,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png'
     },
 
     Snorlax: {
@@ -203,7 +214,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 30
         },
         weight: 460.0,
-        height: 2.1
+        height: 2.1,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png'
     },
 
     Gengar: {
@@ -220,7 +232,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 110
         },
         weight: 40.5,
-        height: 1.5
+        height: 1.5,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/94.png'
     },
 
     Dragonite: {
@@ -237,7 +250,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 80
         },
         weight: 210.0,
-        height: 2.2
+        height: 2.2,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/149.png'
     },
 
     Mewtwo: {
@@ -254,6 +268,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
             speed: 130
         },
         weight: 122.0,
-        height: 2.0
+        height: 2.0,
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png'
     }
 };
