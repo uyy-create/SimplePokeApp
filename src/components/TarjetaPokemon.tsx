@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { DETALLE_SCREEN } from '../constants/navigation';
 import { HomeStackParamList } from '../types/navigation';
 import { pokemon } from '../types/poke';
@@ -22,13 +22,14 @@ export default function TarjetaPokemon({ pokemon }: { pokemon: pokemon }) {
                     <Text style={styles.esquina}>
                         {pokemon.height} m | {pokemon.weight} kg</Text>
                 </View>
-
+                <View style={ styles.imagen}>
+                    <Image source={{ uri: pokemon.image }} style={styles.imagen} />
+                </View>
                 <BadgeTipo pokemon={pokemon} />
                 <Text style={styles.description}>{pokemon.description}</Text>
                 <Text style={styles.habitat}>Habitat: {pokemon.habitat}</Text>
                 
             </TouchableOpacity>
-    
     );
 }
 
@@ -79,4 +80,11 @@ const styles = StyleSheet.create({
         color: '#ead1f3',
         fontStyle: 'italic',
     },
+    imagen: {
+        width: 120,
+        height: 120,
+        alignItems: 'center',
+        justifyContent: 'center',
+
+    }
 });

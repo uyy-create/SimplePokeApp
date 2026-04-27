@@ -3,8 +3,10 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 
 import TarjetaPokemon from '../components/TarjetaPokemon';
 import { POKEMONS } from '../constants/pokemons';
+import usePokemon from '../hooks/usePokemon';
 
 export default function HomeScreen() {
+    const pokemons = usePokemon();
     return (
         <View style={styles.container}>
             <ScrollView style={styles.scroll} contentContainerStyle={{ alignItems: 'center', paddingVertical: 20 }}>
