@@ -17,13 +17,12 @@ export default function TarjetaPokemon({ pokemon }: { pokemon: pokemon }) {
                 onPress={() => navigation.navigate(DETALLE_SCREEN, { pokemon })}
             >
                 <View style={styles.headerRow}>
-                    <Text style={styles.name}>{pokemon.name}</Text>
-                    <Text style={styles.heightWeight}>
-                        {pokemon.height} m | {pokemon.weight} kg
-                    </Text>
+                    <Text style={styles.nombre}>{pokemon.name}</Text>
+                    <Text style={styles.esquina}>
+                        {pokemon.height} m | {pokemon.weight} kg</Text>
                 </View>
 
-                <Text style={styles.types}>{pokemon.type.join(' / ')}</Text>
+                <Text style={styles.tipos}>{pokemon.type.join(' / ')}</Text>
                 <Text style={styles.description}>{pokemon.description}</Text>
                 <Text style={styles.habitat}>Habitat: {pokemon.habitat}</Text>
                 
@@ -56,16 +55,16 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         marginBottom: 8,
     },
-    name: {
+    nombre: {
         color: '#fff',
         fontSize: 24,
         fontWeight: '700',
     },
-    heightWeight: {
+    esquina: {
         color: '#f6dcff',
         fontSize: 13,
     },
-    types: {
+    tipos: {
         color: '#ffd9ff',
         fontWeight: '600',
         marginBottom: 8,
