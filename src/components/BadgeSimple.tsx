@@ -6,7 +6,7 @@ import Rectangle from './Rectangle';
 export default function BadgeSimple({ texto }: { texto: string }) {
     return (
         <Rectangle>
-            <Text style={[styles.badgeText, styles.badge, aplicarEstilosSegunTipo(texto)]}>{texto}</Text>
+            <Text numberOfLines={1} style={[styles.badgeText, styles.badge, aplicarEstilosSegunTipo(texto)]} >{texto}</Text>
         </Rectangle>
 
     )
@@ -14,16 +14,18 @@ export default function BadgeSimple({ texto }: { texto: string }) {
 
 const styles = StyleSheet.create({
     badge: {
-        color: '#fff',
+        color: '#000000',
         backgroundColor: '#333',
         borderRadius: 12,
         marginRight: 4,
-        width: 60,
-        marginTop: 4,
+        width: 'auto',
+        marginTop: 8,
+        
     },
     badgeText: {
         textAlign: 'center',
         fontStyle: 'italic',
+        paddingHorizontal: 8,
     }
 });
 

@@ -23,7 +23,7 @@ export default function TarjetaPokemon({ pokemon }: { pokemon: pokemon }) {
                 <View style={ styles.headerRow}>
                     <Image source={{ uri: pokemon.image }} style={styles.imagen} />
                     <View style={styles.headerColumn}>
-                        <Text style={styles.nombre}>{pokemon.name.toUpperCase()}</Text>
+                        <Text style={styles.nombre}>{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</Text>
                         <BadgeTipo pokemon={pokemon} />
                         
                     </View>
@@ -66,27 +66,13 @@ const styles = StyleSheet.create({
     },
     nombre: {
         color: '#000000',
-        fontSize: 18,
+        fontSize: 22,
         fontWeight: '700',
     },
     esquina: {
         position: 'absolute',
         top: 20,
         left: '80%'
-    },
-    tipos: {
-        color: '#ffd9ff',
-        fontWeight: '600',
-        marginBottom: 8,
-    },
-    description: {
-        color: '#fff',
-        marginBottom: 6,
-        lineHeight: 20,
-    },
-    habitat: {
-        color: '#ead1f3',
-        fontStyle: 'italic',
     },
     imagen: {
         width: 120,
