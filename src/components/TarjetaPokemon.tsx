@@ -17,14 +17,15 @@ export default function TarjetaPokemon({ pokemon }: { pokemon: pokemon }) {
                 activeOpacity={0.85}
                 onPress={() => navigation.navigate(DETALLE_SCREEN, { pokemon })}
             >
-                <View style={styles.headerRow}>
-                    <Text style={styles.nombre}>{pokemon.name}</Text>
-                    <Text style={styles.esquina}>
-                        {pokemon.height} m | {pokemon.weight} kg</Text>
-                </View>
-                <View style={ styles.imagen}>
+                <Text style={styles.esquina}>{pokemon.height} m | {pokemon.weight} kg</Text>
+                <View style={ styles.headerColumn}>
                     <Image source={{ uri: pokemon.image }} style={styles.imagen} />
+                    <View style={styles.headerRow}>
+                        <Text style={styles.nombre}>{pokemon.name.toUpperCase()}</Text>
+                        
+                    </View>
                 </View>
+                
                 <BadgeTipo pokemon={pokemon} />
                 <Text style={styles.description}>{pokemon.description}</Text>
                 <Text style={styles.habitat}>Habitat: {pokemon.habitat}</Text>
@@ -49,6 +50,13 @@ const styles = StyleSheet.create({
         shadowOpacity: 0.22,
         shadowRadius: 8,
         elevation: 6,
+    },
+    headerColumn: {
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        width: '100%',
+        alignItems: 'center',
+        marginBottom: 8,
     },
     headerRow: {
         flexDirection: 'row',
