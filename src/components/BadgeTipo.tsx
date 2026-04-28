@@ -20,5 +20,6 @@ export default function BadgeTipo({ pokemon }: { pokemon: pokemon }) {
 const styles = StyleSheet.create({
     vistaBadges: {
         flexDirection: 'row',
+        justifyContent: 'center',
     }
 });

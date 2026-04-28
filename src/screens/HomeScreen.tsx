@@ -1,24 +1,11 @@
 import React from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
-
-import TarjetaPokemon from '../components/TarjetaPokemon';
-import usePokemon from '../hooks/usePokemon';
+import { StyleSheet, Text, View } from 'react-native';
 
 export default function HomeScreen() {
-    const { pokemons, loadMore, loading } = usePokemon();
-
     return (
         <View style={styles.container}>
-            <FlatList
-                style={styles.scroll}
-                data={pokemons}
-                keyExtractor={(pokemon) => pokemon.name}
-                renderItem={({ item }) => <TarjetaPokemon pokemon={item} />}
-                onEndReached={loadMore}
-                onEndReachedThreshold={0.4}
-                contentContainerStyle={{ alignItems: 'center', paddingVertical: 20 }}
-                ListFooterComponent={loading ? <ActivityIndicator size="large" /> : null}
-            />
+            <Text style={styles.title}>Bienvenido a PokeApp</Text>
+            <Text style={styles.description}>Ve a la pestana Pokedex para explorar los Pokemon.</Text>
         </View>
     );
 }
@@ -29,8 +16,18 @@ const styles = StyleSheet.create({
         backgroundColor: '#fff',
         alignItems: 'center',
         justifyContent: 'center',
+        paddingHorizontal: 24,
     },
-    scroll: {
-        width: '100%',
+    title: {
+        fontSize: 28,
+        fontWeight: '700',
+        color: '#6a2f85',
+        marginBottom: 12,
+        textAlign: 'center',
+    },
+    description: {
+        color: '#4a4a4a',
+        fontSize: 16,
+        textAlign: 'center',
     },
 });

@@ -19,3 +19,10 @@ export const enum Tipo {
     Acero = "Acero",
     Hada = "Hada"
 }
+
+
+
+
+
+
+

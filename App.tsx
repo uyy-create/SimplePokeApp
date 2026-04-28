@@ -2,35 +2,51 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useState } from 'react';
 import DetallePokemonScreen from './src/screens/DetallePokemonScreen';
 import HomeScreen from './src/screens/HomeScreen';
 import AjustesScreen from './src/screens/AjustesScreen';
 import PokedexScreen from './src/screens/PokedexScreen';
+import SplashScreen from './src/screens/SplashScreen';
 import { HomeStackParamList, MainTabParamList } from './src/types/navigation';
 
-import { AJUSTES_SCREEN, DETALLE_SCREEN, HOME_SCREEN, HOME_TAB_STACK, POKEDEX_SCREEN } from './src/constants/navigation';
+import { AJUSTES_SCREEN, DETALLE_SCREEN, HOME_TAB_STACK, POKEDEX_SCREEN } from './src/constants/navigation';
 
 
 const Stack = createNativeStackNavigator<HomeStackParamList>();
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
-function HomeStackNavigator() {
+function PokedexStackNavigator() {
   return (
     <Stack.Navigator
-      initialRouteName={HOME_SCREEN}
+      initialRouteName={POKEDEX_SCREEN}
       screenOptions={{
         headerStyle: { backgroundColor: '#f4511e' },
         headerTintColor: '#fff',
         headerTitleStyle: { fontWeight: 'bold' }
       }}
     >
-      <Stack.Screen name={HOME_SCREEN} component={HomeScreen} options={{ title: 'PokeApp' }} />
+      <Stack.Screen name={POKEDEX_SCREEN} component={PokedexScreen} options={{ title: 'Pokedex' }} />
       <Stack.Screen name={DETALLE_SCREEN} component={DetallePokemonScreen} options={{ title: 'Detalle Pokemon' }} />
     </Stack.Navigator>
   );
 }
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowSplash(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (showSplash) {
+    return <SplashScreen />;
+  }
+
   return (
     <NavigationContainer>
       <Tab.Navigator
@@ -53,13 +69,13 @@ export default function App() {
       >
         <Tab.Screen
           name={HOME_TAB_STACK}
-          component={HomeStackNavigator}
-          options={{ headerShown: false, title: 'Home' }}
+          component={HomeScreen}
+          options={{ title: 'Home' }}
         />
         <Tab.Screen
           name={POKEDEX_SCREEN}
-          component={PokedexScreen}
-          options={{ title: 'Pokedex' }}
+          component={PokedexStackNavigator}
+          options={{ headerShown: false, title: 'Pokedex' }}
         />
         <Tab.Screen
           name={AJUSTES_SCREEN}
