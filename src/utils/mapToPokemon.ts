@@ -37,7 +37,7 @@ function mapToTipo(TipoPokemonDto: PokemonTypeDto): Tipo {
         case 'grass':
             return Tipo.Planta;
         case 'electric':
-            return Tipo.Electrico;
+            return Tipo.Eléctrico;
         case 'ice':
             return Tipo.Hielo;
         case 'fighting':

@@ -1,21 +1,24 @@
 import React from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import TarjetaPokemon from '../components/TarjetaPokemon';
-import { POKEMONS } from '../constants/pokemons';
 import usePokemon from '../hooks/usePokemon';
 
 export default function HomeScreen() {
-    const pokemons = usePokemon();
+    const { pokemons, loadMore, loading } = usePokemon();
+
     return (
         <View style={styles.container}>
-            <ScrollView style={styles.scroll} contentContainerStyle={{ alignItems: 'center', paddingVertical: 20 }}>
-                {
-                    Object.values(POKEMONS).map((pokemon) => (
-                        <TarjetaPokemon key={pokemon.name} pokemon={pokemon}  />
-                    ))
-                }
-            </ScrollView>
+            <FlatList
+                style={styles.scroll}
+                data={pokemons}
+                keyExtractor={(pokemon) => pokemon.name}
+                renderItem={({ item }) => <TarjetaPokemon pokemon={item} />}
+                onEndReached={loadMore}
+                onEndReachedThreshold={0.4}
+                contentContainerStyle={{ alignItems: 'center', paddingVertical: 20 }}
+                ListFooterComponent={loading ? <ActivityIndicator size="large" /> : null}
+            />
         </View>
     );
 }
@@ -30,8 +33,4 @@ const styles = StyleSheet.create({
     scroll: {
         width: '100%',
     },
-    separacion : {
-        paddingVertical: 20,
-    }
-
 });

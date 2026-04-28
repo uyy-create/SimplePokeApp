@@ -3,7 +3,7 @@ export const enum Tipo {
     Normal = "Normal",
     Fuego = "Fuego",
     Agua = "Agua",
-    Electrico = "Electrico",
+    Eléctrico = "Eléctrico",
     Planta = "Planta",
     Hielo = "Hielo",
     Lucha = "Lucha",
