@@ -19,6 +19,7 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         marginRight: 4,
         width: 60,
+        marginTop: 4,
     },
     badgeText: {
         textAlign: 'center',
@@ -29,60 +30,78 @@ const styles = StyleSheet.create({
 function aplicarEstilosSegunTipo(tipo: string) {
     switch (tipo) {
         case "Normal":
-            return { backgroundColor: "#A8A878" };
+            return { backgroundColor: "#A8A878", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Fuego":
-            return { backgroundColor: "#F08030" };
+            return { backgroundColor: "#F08030", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Agua":
-            return { backgroundColor: "#6890F0" };
+            return { backgroundColor: "#6890F0", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Eléctrico":
-            return { backgroundColor: "#F8D030" };
+            return { backgroundColor: "#F8D030", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Planta":
-            return { backgroundColor: "#78C850" };
+            return { backgroundColor: "#78C850", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Hielo":
-            return { backgroundColor: "#98D8D8" };
+            return { backgroundColor: "#98D8D8", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Lucha":
-            return { backgroundColor: "#C03028" };
+            return { backgroundColor: "#C03028", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Veneno":
-            return { backgroundColor: "#A040A0" };
+            return { backgroundColor: "#A040A0", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Tierra":
-            return { backgroundColor: "#E0C068" };
+            return { backgroundColor: "#E0C068", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Volador":
-            return { backgroundColor: "#A890F0" };
+            return { backgroundColor: "#A890F0", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Psiquico":
-            return { backgroundColor: "#F85888" };
+            return { backgroundColor: "#F85888", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Bicho":
-            return { backgroundColor: "#A8B820" };
+            return { backgroundColor: "#A8B820", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Roca":
-            return { backgroundColor: "#B8A038" };
+            return { backgroundColor: "#B8A038", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Fantasma":
-            return { backgroundColor: "#705898" };
+            return { backgroundColor: "#705898", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Dragon":
-            return { backgroundColor: "#7038F8" };
+            return { backgroundColor: "#7038F8", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Siniestro":
-            return { backgroundColor: "#705848" };
+            return { backgroundColor: "#705848", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Acero":
-            return { backgroundColor: "#B8B8D0" };
+            return { backgroundColor: "#B8B8D0", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         case "Hada":
-            return { backgroundColor: "#EE99AC" };
+            return { backgroundColor: "#EE99AC", borderColor: '#0a0a0a',
+        borderWidth: 1.5, };
 
         default:
-            return { backgroundColor: "#777" };
+            return { backgroundColor: "#d3d3d3" };
     }
 }
