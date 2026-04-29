@@ -18,6 +18,9 @@ type PokemonSpeciesResponse = {
     habitat: {
         name: string;
     } | null;
+    capture_rate: number;
+    is_legendary: boolean;
+    is_mythical: boolean;
     flavor_text_entries: Array<{
         flavor_text: string;
         language: {
@@ -34,61 +37,157 @@ export const DEFAULT_USE_POKEMONS_PROPS: usePokemonsProps = {
     pageSize: 20,
 };
 
-export default function usePokemon({ pageSize }: usePokemonsProps = DEFAULT_USE_POKEMONS_PROPS) {
-    const [pokemons, setPokemons] = useState<pokemon[]>([]);
-    const [page, setPage] = useState(1);
-    const [hasMore, setHasMore] = useState(true);
-    const [loading, setLoading] = useState(false);
+const POKEMON_BATCH_SIZE = 10;
+let pokemonsMemoryCache: pokemon[] | null = null;
+let inflightAllPokemonsRequest: Promise<pokemon[]> | null = null;
 
-    const fetchPokemons = useCallback(async (currentPage: number) => {
-        if (!hasMore && currentPage > 1) {
-            return;
-        }
+function extractPokemonIdFromUrl(url: string) {
+    const match = url.match(/\/pokemon\/(\d+)\/?$/);
+    if (!match) {
+        return null;
+    }
 
-        setLoading(true);
-        try {
-            const limit = pageSize;
-            const offset = (currentPage - 1) * pageSize;
-            const response = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${limit}&offset=${offset}`);
-            const data = (await response.json()) as PokemonListResponse;
-            const detailRequests = data.results.map((item) => fetch(item.url).then((res) => res.json()));
-            const detailResults = await Promise.all(detailRequests);
-            const speciesRequests = detailResults.map((pokemonDto) =>
-                fetch(pokemonDto.species.url).then((res) => res.json() as Promise<PokemonSpeciesResponse>)
-            );
-            const speciesResults = await Promise.all(speciesRequests);
+    return Number(match[1]);
+}
 
-            const mappedPokemons = detailResults.map((pokemonDto, index) => {
-                const species = speciesResults[index];
-                const descriptionEntry = species.flavor_text_entries.find(
-                    (entry) => entry.language.name === 'es'
-                ) ?? species.flavor_text_entries.find((entry) => entry.language.name === 'en');
+const VARIANT_SUFFIXES = new Set([
+    'gmax', 'totem', 'mega', 'cap', 'cosplay', 'belle', 'libre', 'phd',
+    'pop-star', 'rock-star', 'starter', 'world', 'original',
+    'alola', 'galar', 'hisui', 'paldea', 'hoenn', 'sinnoh', 'unova', 'kalos',
+]);
 
-                return mapToPokemon({
-                    ...pokemonDto,
-                    description: descriptionEntry?.flavor_text.replace(/[\n\f]/g, ' ') ?? 'Sin descripcion disponible.',
-                    habitat: species.habitat?.name ?? 'Desconocido',
-                });
+function getBaseNameForDedup(name: string) {
+    const parts = name.split('-');
+    if (parts.length <= 1) {
+        return name;
+    }
+
+    const suffixes = parts.slice(1);
+    const shouldStrip = suffixes.some((suffix) => VARIANT_SUFFIXES.has(suffix));
+    if (!shouldStrip) {
+        return name;
+    }
+
+    return parts[0];
+}
+
+async function mapPokemonWithExtraData(pokemonItem: PokemonListItem) {
+    const pokemonDto = await fetch(pokemonItem.url).then((res) => res.json());
+    const [species, encounters] = await Promise.all([
+        fetch(pokemonDto.species.url).then((res) => res.json() as Promise<PokemonSpeciesResponse>),
+        fetch(pokemonDto.location_area_encounters).then((res) => res.json() as Promise<unknown[]>),
+    ]);
+
+    const descriptionEntry = species.flavor_text_entries.find(
+        (entry) => entry.language.name === 'es'
+    ) ?? species.flavor_text_entries.find((entry) => entry.language.name === 'en');
+
+    return mapToPokemon({
+        ...pokemonDto,
+        description: descriptionEntry?.flavor_text.replace(/[\n\f]/g, ' ') ?? 'Sin descripcion disponible.',
+        habitat: species.habitat?.name ?? 'Desconocido',
+        captureRate: species.capture_rate,
+        isLegendary: species.is_legendary,
+        isMythical: species.is_mythical,
+        encounterLocationsCount: encounters?.length ?? 0,
+    });
+}
+
+async function fetchAllPokemons() {
+    if (pokemonsMemoryCache) {
+        return pokemonsMemoryCache;
+    }
+
+    if (inflightAllPokemonsRequest) {
+        return inflightAllPokemonsRequest;
+    }
+
+    inflightAllPokemonsRequest = (async () => {
+        const [pokemonCountResponse, speciesCountResponse] = await Promise.all([
+            fetch('https://pokeapi.co/api/v2/pokemon?limit=1&offset=0'),
+            fetch('https://pokeapi.co/api/v2/pokemon-species?limit=1&offset=0'),
+        ]);
+        const pokemonCountData = (await pokemonCountResponse.json()) as PokemonListResponse;
+        const speciesCountData = (await speciesCountResponse.json()) as PokemonListResponse;
+        const allResponse = await fetch(`https://pokeapi.co/api/v2/pokemon?limit=${pokemonCountData.count}&offset=0`);
+        const allData = (await allResponse.json()) as PokemonListResponse;
+        const byBaseName = new Map<string, PokemonListItem>();
+        const basePokemonList = allData.results
+            .filter((pokemonItem) => {
+                const pokemonId = extractPokemonIdFromUrl(pokemonItem.url);
+                if (pokemonId === null) {
+                    return false;
+                }
+
+                return pokemonId <= speciesCountData.count;
+            })
+            .sort((a, b) => {
+                const aId = extractPokemonIdFromUrl(a.url) ?? Number.MAX_SAFE_INTEGER;
+                const bId = extractPokemonIdFromUrl(b.url) ?? Number.MAX_SAFE_INTEGER;
+                return aId - bId;
+            })
+            .filter((pokemonItem) => {
+                const dedupKey = getBaseNameForDedup(pokemonItem.name);
+                if (byBaseName.has(dedupKey)) {
+                    return false;
+                }
+
+                byBaseName.set(dedupKey, pokemonItem);
+                return true;
             });
 
-            setPokemons((prev) => [...prev, ...mappedPokemons]);
-            setHasMore(Boolean(data.next));
+        const mappedPokemons: pokemon[] = [];
+        for (let i = 0; i < basePokemonList.length; i += POKEMON_BATCH_SIZE) {
+            const batch = basePokemonList.slice(i, i + POKEMON_BATCH_SIZE);
+            const batchMapped = await Promise.all(batch.map((pokemonItem) => mapPokemonWithExtraData(pokemonItem)));
+            mappedPokemons.push(...batchMapped);
+        }
+
+        pokemonsMemoryCache = mappedPokemons;
+        return mappedPokemons;
+    })();
+
+    try {
+        return await inflightAllPokemonsRequest;
+    } finally {
+        inflightAllPokemonsRequest = null;
+    }
+}
+
+export async function prefetchPokemons() {
+    try {
+        await fetchAllPokemons();
+    } catch (error) {
+        throw new Error('Error al precargar los pokemons');
+    }
+}
+
+export default function usePokemon({ pageSize: _pageSize }: usePokemonsProps = DEFAULT_USE_POKEMONS_PROPS) {
+    const [pokemons, setPokemons] = useState<pokemon[]>(pokemonsMemoryCache ?? []);
+    const [loading, setLoading] = useState((pokemonsMemoryCache ?? []).length === 0);
+
+    const fetchPokemons = useCallback(async () => {
+        setLoading(true);
+        try {
+            const allPokemons = await fetchAllPokemons();
+            setPokemons(allPokemons);
         } catch (error) {
             throw new Error('Error al obtener los pokemons');
         } finally {
             setLoading(false);
         }
-    }, [hasMore, pageSize]);
+    }, []);
 
     useEffect(() => {
-        fetchPokemons(page);
-    }, [fetchPokemons, page]);
+        if (pokemonsMemoryCache && pokemonsMemoryCache.length > 0) {
+            return;
+        }
+        fetchPokemons();
+    }, [fetchPokemons]);
 
     const loadMore = useCallback(() => {
-        if (!loading && hasMore) {
-            setPage((prev) => prev + 1);
-        }
-    }, [hasMore, loading]);
+        return;
+    }, []);
 
-    return { pokemons, loadMore, hasMore, loading };
+    return { pokemons, loadMore, hasMore: false, loading };
 }

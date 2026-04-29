@@ -1,5 +1,7 @@
 import { Tipo } from "../utils/tipos";
 
+export type RarezaPokemon = 'Común' | 'Poco común' | 'Raro' | 'Legendario' | 'Mítico';
+
 export type pokemon = {
     name: string;
     type: Tipo[];
@@ -16,4 +18,5 @@ export type pokemon = {
     weight: number;
     height: number;
     image: string;
+    rareza: RarezaPokemon;
 };

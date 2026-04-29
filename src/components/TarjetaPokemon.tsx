@@ -38,18 +38,21 @@ export default function TarjetaPokemon({ pokemon }: { pokemon: pokemon }) {
 const styles = StyleSheet.create({
     container: {
         backgroundColor: '#ffffff',
+        borderWidth: 2,
+        borderColor: '#2a75bb',
         alignItems: 'center',
         justifyContent: 'center',
-        width: '70%',
+        width: '86%',
         height: 'auto',
-        marginBottom: 20,
+        marginBottom: 16,
         borderRadius: 18,
         paddingHorizontal: 18,
-        shadowColor: '#000',
+        paddingVertical: 8,
+        shadowColor: '#1a3558',
         shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.22,
-        shadowRadius: 8,
-        elevation: 6,
+        shadowOpacity: 0.18,
+        shadowRadius: 10,
+        elevation: 5,
     },
     headerColumn: {
         flexDirection: 'column',
@@ -65,8 +68,8 @@ const styles = StyleSheet.create({
         marginBottom: 8,
     },
     nombre: {
-        color: '#000000',
-        fontSize: 22,
+        color: '#1c3354',
+        fontSize: 23,
         fontWeight: '700',
     },
     esquina: {
@@ -77,6 +80,10 @@ const styles = StyleSheet.create({
     imagen: {
         width: 120,
         height: 120,
+        backgroundColor: '#e9f4ff',
+        borderRadius: 60,
+        borderWidth: 2,
+        borderColor: '#ffcb05',
         alignItems: 'center',
         justifyContent: 'center',
 

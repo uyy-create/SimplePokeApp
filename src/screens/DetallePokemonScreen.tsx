@@ -1,4 +1,5 @@
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import BadgeSimple from '../components/BadgeSimple';
 import BadgeTipo from '../components/BadgeTipo';
 import GraficoStats from '../components/graficoStats';
 import { DetallesPokemonScreenProps } from '../types/navigation';
@@ -8,19 +9,15 @@ export default function DetallePokemonScreen({ route, navigation }: DetallesPoke
     const { pokemon } = route.params;
 
     return (
+        <ScrollView>
         
             <View style={styles.container}>
-                <View style={styles.navMenu}>
-                    <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-                        <Text style={styles.backButtonText}>Volver</Text>
-                    </TouchableOpacity>
-                    <Text style={styles.navTitle}>Detalle Pokemon</Text>
-                </View>
-                <ScrollView>
+                
                     <View style={styles.card}>
                     <Text style={styles.nombre}>{pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)}</Text>
                     <Image source={{ uri: pokemon.image }} style={styles.image} />
                     <BadgeTipo pokemon={pokemon} />
+                    <BadgeSimple texto={pokemon.rareza} />
                     <Text style={[styles.description, { marginTop: 15 }]}>{pokemon.description}</Text>
                     <Text style={styles.info}>Habitat: {pokemon.habitat}</Text>
                     <Text style={styles.info}>Altura: {pokemon.height} m</Text>
@@ -34,10 +31,11 @@ export default function DetallePokemonScreen({ route, navigation }: DetallesPoke
                     </Text>
                     <GraficoStats pokemon={pokemon} />
                 </View>
-                </ScrollView>
+                
                 
 
             </View>
+            </ScrollView>
     );
 }
 

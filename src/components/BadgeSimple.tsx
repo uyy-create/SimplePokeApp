@@ -103,6 +103,21 @@ function aplicarEstilosSegunTipo(tipo: string) {
             return { backgroundColor: "#EE99AC", borderColor: '#0a0a0a',
         borderWidth: 1.5, };
 
+        case "Común":
+            return { backgroundColor: "#9aa0a6", borderColor: '#0a0a0a', borderWidth: 1.5 };
+
+        case "Poco común":
+            return { backgroundColor: "#7dd3fc", borderColor: '#0a0a0a', borderWidth: 1.5 };
+
+        case "Raro":
+            return { backgroundColor: "#1e3a8a", color: "#ffffff", borderColor: '#0a0a0a', borderWidth: 1.5 };
+
+        case "Legendario":
+            return { backgroundColor: "#f87171", borderColor: '#0a0a0a', borderWidth: 1.5 };
+
+        case "Mítico":
+            return { backgroundColor: "#a855f7", color: "#ffffff", borderColor: '#0a0a0a', borderWidth: 1.5 };
+
         default:
             return { backgroundColor: "#d3d3d3" };
     }

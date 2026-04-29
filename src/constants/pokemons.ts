@@ -17,7 +17,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 6.9,
         height: 0.7,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png',
+        rareza: 'Poco común'
     },
 
     Charmander: {
@@ -35,7 +36,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 8.5,
         height: 0.6,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png',
+        rareza: 'Poco común'
     },
 
     Squirtle: {
@@ -53,12 +55,13 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 9.0,
         height: 0.5,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png',
+        rareza: 'Poco común'
     },
 
     Pikachu: {
         name: 'Pikachu',
-        type: [Tipo.Electrico],
+        type: [Tipo.Eléctrico],
         description: 'Pokémon ratón que almacena electricidad en sus mejillas',
         habitat: 'Bosques y zonas verdes',
         stats: {
@@ -71,7 +74,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 6.0,
         height: 0.4,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png',
+        rareza: 'Común'
     },
 
     Jigglypuff: {
@@ -89,7 +93,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 5.5,
         height: 0.5,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png',
+        rareza: 'Común'
     },
 
     Meowth: {
@@ -107,7 +112,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 4.2,
         height: 0.4,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/52.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/52.png',
+        rareza: 'Común'
     },
 
     Psyduck: {
@@ -125,7 +131,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 19.6,
         height: 0.8,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/54.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/54.png',
+        rareza: 'Común'
     },
 
     Machop: {
@@ -143,7 +150,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 19.5,
         height: 0.8,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/66.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/66.png',
+        rareza: 'Poco común'
     },
 
     Geodude: {
@@ -161,7 +169,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 20.0,
         height: 0.4,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/74.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/74.png',
+        rareza: 'Común'
     },
 
     Gastly: {
@@ -179,7 +188,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 0.1,
         height: 1.3,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/92.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/92.png',
+        rareza: 'Poco común'
     },
 
     Eevee: {
@@ -197,7 +207,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 6.5,
         height: 0.3,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png',
+        rareza: 'Raro'
     },
 
     Snorlax: {
@@ -215,7 +226,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 460.0,
         height: 2.1,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png',
+        rareza: 'Raro'
     },
 
     Gengar: {
@@ -233,7 +245,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 40.5,
         height: 1.5,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/94.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/94.png',
+        rareza: 'Raro'
     },
 
     Dragonite: {
@@ -251,7 +264,8 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 210.0,
         height: 2.2,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/149.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/149.png',
+        rareza: 'Legendario'
     },
 
     Mewtwo: {
@@ -269,6 +283,7 @@ export const POKEMONS: { [key: string]: pokemon } = {
         },
         weight: 122.0,
         height: 2.0,
-        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png'
+        image: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png',
+        rareza: 'Legendario'
     }
 };

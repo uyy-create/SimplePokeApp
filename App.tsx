@@ -8,6 +8,7 @@ import HomeScreen from './src/screens/HomeScreen';
 import AjustesScreen from './src/screens/AjustesScreen';
 import PokedexScreen from './src/screens/PokedexScreen';
 import SplashScreen from './src/screens/SplashScreen';
+import { prefetchPokemons } from './src/hooks/usePokemon';
 import { HomeStackParamList, MainTabParamList } from './src/types/navigation';
 
 import { AJUSTES_SCREEN, DETALLE_SCREEN, HOME_TAB_STACK, POKEDEX_SCREEN } from './src/constants/navigation';
@@ -21,8 +22,8 @@ function PokedexStackNavigator() {
     <Stack.Navigator
       initialRouteName={POKEDEX_SCREEN}
       screenOptions={{
-        headerStyle: { backgroundColor: '#f4511e' },
-        headerTintColor: '#fff',
+        headerStyle: { backgroundColor: '#2a75bb' },
+        headerTintColor: '#ffcb05',
         headerTitleStyle: { fontWeight: 'bold' }
       }}
     >
@@ -36,9 +37,10 @@ export default function App() {
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
+    prefetchPokemons().catch(() => null);
     const timer = setTimeout(() => {
       setShowSplash(false);
-    }, 2000);
+    }, 2500);
 
     return () => clearTimeout(timer);
   }, []);
@@ -52,8 +54,23 @@ export default function App() {
       <Tab.Navigator
         initialRouteName={HOME_TAB_STACK}
         screenOptions={({ route }) => ({
-          tabBarActiveTintColor: '#6a2f85',
-          tabBarInactiveTintColor: '#777',
+          headerStyle: { backgroundColor: '#2a75bb' },
+          headerTintColor: '#ffcb05',
+          headerTitleStyle: { fontWeight: '700' },
+          tabBarActiveTintColor: '#2a75bb',
+          tabBarInactiveTintColor: '#6f7987',
+          tabBarStyle: {
+            backgroundColor: '#ffcb05',
+            borderTopColor: '#d5a900',
+            borderTopWidth: 1,
+            height: 64,
+            paddingBottom: 8,
+            paddingTop: 6,
+          },
+          tabBarLabelStyle: {
+            fontWeight: '700',
+            fontSize: 12,
+          },
           tabBarIcon: ({ color, size }) => {
             if (route.name === HOME_TAB_STACK) {
               return <Ionicons name="home" size={size} color={color} />;
