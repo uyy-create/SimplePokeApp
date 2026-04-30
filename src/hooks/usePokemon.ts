@@ -37,7 +37,7 @@ export const DEFAULT_USE_POKEMONS_PROPS: usePokemonsProps = {
     pageSize: 20,
 };
 
-const POKEMON_BATCH_SIZE = 10;
+const POKEMON_BATCH_SIZE = 20;
 let pokemonsMemoryCache: pokemon[] | null = null;
 let inflightAllPokemonsRequest: Promise<pokemon[]> | null = null;
 

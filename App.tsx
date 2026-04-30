@@ -1,14 +1,14 @@
-import { NavigationContainer } from '@react-navigation/native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useEffect, useState } from 'react';
+import { prefetchPokemons } from './src/hooks/usePokemon';
+import AjustesScreen from './src/screens/AjustesScreen';
 import DetallePokemonScreen from './src/screens/DetallePokemonScreen';
 import HomeScreen from './src/screens/HomeScreen';
-import AjustesScreen from './src/screens/AjustesScreen';
 import PokedexScreen from './src/screens/PokedexScreen';
 import SplashScreen from './src/screens/SplashScreen';
-import { prefetchPokemons } from './src/hooks/usePokemon';
 import { HomeStackParamList, MainTabParamList } from './src/types/navigation';
 
 import { AJUSTES_SCREEN, DETALLE_SCREEN, HOME_TAB_STACK, POKEDEX_SCREEN } from './src/constants/navigation';
@@ -24,7 +24,7 @@ function PokedexStackNavigator() {
       screenOptions={{
         headerStyle: { backgroundColor: '#2a75bb' },
         headerTintColor: '#ffcb05',
-        headerTitleStyle: { fontWeight: 'bold' }
+        headerTitleStyle: { fontWeight: 'bold' },
       }}
     >
       <Stack.Screen name={POKEDEX_SCREEN} component={PokedexScreen} options={{ title: 'Pokedex' }} />
